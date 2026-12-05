@@ -132,6 +132,10 @@ def _con() -> sqlite3.Connection:
 # ── Command handlers ───────────────────────────────────────────────────────────
 
 def cmd_status(_msg: dict) -> str:
+    """Cmd status.
+
+    Args: _msg.
+    """
     try:
         con = _con()
         agents     = con.execute("SELECT COUNT(*) FROM agent_profiles").fetchone()[0]
@@ -151,6 +155,10 @@ def cmd_status(_msg: dict) -> str:
 
 
 def cmd_get_agents(_msg: dict) -> str:
+    """Cmd get agents.
+
+    Args: _msg.
+    """
     try:
         con  = _con()
         rows = con.execute(
@@ -168,6 +176,10 @@ def cmd_get_agents(_msg: dict) -> str:
 
 
 def cmd_get_grid(_msg: dict) -> str:
+    """Cmd get grid.
+
+    Args: _msg.
+    """
     try:
         con    = _con()
         agents = con.execute("SELECT COUNT(*) FROM agent_profiles").fetchone()[0]
@@ -184,6 +196,10 @@ def cmd_get_grid(_msg: dict) -> str:
 
 
 def cmd_get_system(_msg: dict) -> str:
+    """Cmd get system.
+
+    Args: _msg.
+    """
     try:
         import psutil
         cpu    = psutil.cpu_percent(interval=0.1)
@@ -212,6 +228,10 @@ def cmd_get_system(_msg: dict) -> str:
 _tick_count = 0
 
 def cmd_tick(_msg: dict) -> str:
+    """Cmd tick.
+
+    Args: _msg.
+    """
     global _tick_count
     _tick_count += 1
     # Record environment snapshot
@@ -236,6 +256,10 @@ def cmd_tick(_msg: dict) -> str:
 
 
 def cmd_get_performatives(msg: dict) -> str:
+    """Cmd get performatives.
+
+    Args: msg.
+    """
     try:
         limit = int(msg.get("limit", 20))
         con   = _con()
@@ -253,6 +277,10 @@ def cmd_get_performatives(msg: dict) -> str:
 
 
 def cmd_add_performative(msg: dict) -> str:
+    """Cmd add performative.
+
+    Args: msg.
+    """
     sentence = msg.get("sentence", "").strip()
     script   = msg.get("script", "")
     desc     = msg.get("description", "")
@@ -274,6 +302,10 @@ def cmd_add_performative(msg: dict) -> str:
 
 
 def cmd_log_transition(msg: dict) -> str:
+    """Cmd log transition.
+
+    Args: msg.
+    """
     from_id = msg.get("from_id")
     to_id   = msg.get("to_id")
     if from_id is None or to_id is None:
@@ -307,6 +339,7 @@ HANDLERS = {
 
 def main():
     # Force unbuffered UTF-8 I/O
+    """Main (function)."""
     sys.stdin  = open(sys.stdin.fileno(),  'r', encoding='utf-8', buffering=1)
     sys.stdout = open(sys.stdout.fileno(), 'w', encoding='utf-8', buffering=1)
 
