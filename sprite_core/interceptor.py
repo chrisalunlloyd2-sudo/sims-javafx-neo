@@ -26,6 +26,10 @@ def resolve_aliases(ids):
     return ids
 
 def execute_by_id(p_id, headless=False):
+    """Execute by id.
+
+    Args: p_id, headless.
+    """
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     cursor.execute("SELECT sentence, script_path FROM performatives WHERE id = ?", (p_id,))
@@ -63,6 +67,10 @@ def execute_by_id(p_id, headless=False):
     conn.close()
 
 def process_input(user_input, headless=False):
+    """Process input.
+
+    Args: user_input, headless.
+    """
     parts = user_input.strip().split()
     try:
         ids = [int(p) for p in parts]
@@ -93,6 +101,10 @@ def process_input(user_input, headless=False):
         return fallback_nlp(user_input)
 
 def fallback_nlp(text):
+    """Fallback nlp.
+
+    Args: text.
+    """
     print(f"[*] NLP Fallback: Analyzing '{text}'...")
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
